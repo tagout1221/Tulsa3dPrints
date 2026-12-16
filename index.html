@@ -673,6 +673,25 @@
       background: radial-gradient(ellipse, rgba(43,191,191,0.09) 0%, transparent 65%);
       pointer-events: none;
     }
+
+    /* ── Quote form ── */
+    .qf { margin: 36px auto 0; max-width: 640px; text-align: left; background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 28px; }
+    .qf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .qf-full { grid-column: 1 / -1; }
+    .qf label { display: block; font-size: 13px; font-weight: 500; letter-spacing: .02em; margin-bottom: 6px; color: var(--text); }
+    .qf .req { color: var(--teal); }
+    .qf .hint { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; font-weight: 300; }
+    .qf input, .qf select, .qf textarea { width: 100%; background: var(--bg3); color: var(--text); border: 1px solid var(--slate); border-radius: 8px; padding: 11px 12px; font: inherit; font-size: 14px; }
+    .qf textarea { min-height: 84px; resize: vertical; }
+    .qf input:focus, .qf select:focus, .qf textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-dim); }
+    .qf-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+    .qf-check input { width: auto; margin-top: 3px; }
+    .qf-submit { margin-top: 22px; width: 100%; justify-content: center; padding: 14px 32px; font-size: 14px; border: 0; cursor: pointer; }
+    .qf-note { margin-top: 12px; font-size: 12.5px; color: var(--muted); text-align: center; }
+    .qf-help { margin-top: 26px; font-size: 14px; color: var(--muted); }
+    .qf-help a { color: var(--teal); }
+    @media (max-width: 640px) { .qf-grid { grid-template-columns: 1fr; } .qf { padding: 20px; } }
+
     .cta-inner {
       max-width: 700px;
       margin: 0 auto;
@@ -1342,17 +1361,49 @@
     <div class="cta-inner reveal">
       <div class="sec-label center">Ready to Print?</div>
       <h2 class="cta-title">Let's Build<br><span class="teal">Something Great</span></h2>
-      <p class="cta-body">No 3D file needed. Send photos and measurements, and we'll reply with an itemized quote within hours. Every quote is calculated from material, print time, and finishing. Minimum order $20, custom design from $25.</p>
-      <div class="cta-btns">
-        <a href="mailto:quotes@tulsa3dprints.com?subject=Quote%20request&amp;body=Don%27t%20have%20a%203D%20file%3F%20No%20problem.%20Just%20answer%20what%20you%20can%3A%0A%0A1.%20What%20is%20the%20part%2C%20and%20what%20does%20it%20do%3F%0A%0A2.%20Photos%3A%20please%20attach%202%20or%203%20photos%20with%20a%20ruler%2C%20tape%20measure%2C%20or%20coin%20next%20to%20the%20part.%0A%0A3.%20Measurements%20%28inches%20or%20mm%29%2C%20such%20as%20length%2C%20width%2C%20height%2C%20and%20any%20hole%20sizes%3A%0A%0A4.%20How%20many%20do%20you%20need%3F%0A%0A5.%20Color%3A%20black%20or%20white%20is%20our%20standard%20and%20lowest%20price.%20Other%20colors%20are%20available%20for%20orders%20of%20%2440%20or%20more.%0A%0A6.%20When%20do%20you%20need%20it%20by%3F%0A%0AEvery%20quote%20is%20calculated%20from%20material%2C%20print%20time%2C%20and%20finishing.%20Minimum%20order%20%2420.%0AIf%20you%20have%20a%203D%20model%20file%20%28.stl%2C%20.3mf%2C%20or%20.step%29%2C%20attach%20it.%20If%20we%20need%20to%20design%20the%20part%2C%20custom%20design%20is%20quoted%20separately%2C%20from%20%2425.%20We%27ll%20quote%20the%20full%20price%20before%20any%20work%20begins." class="btn btn-solid" style="padding:14px 32px; font-size:14px;">
-          Email Us a Quote
-          <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M1 3.5l6.5 4.5L14 3.5M1 3.5v9h13v-9M1 3.5h13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a href="tel:+19189141482" class="btn btn-outline" style="padding:14px 32px; font-size:14px;">
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 1.5h3.5l1.5 3.5-2 1.5A7.5 7.5 0 009.5 10l1.5-2L14.5 9.5V13A1 1 0 0113.5 14C5.5 13.5 1 9 1 1a1 1 0 011-1h.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Call Us
-        </a>
-      </div>
+      <p class="cta-body">No 3D file needed. Fill in the form below, attach photos, and we'll reply with an itemized quote within hours.</p>
+      <form class="qf" id="quote-form" novalidate>
+        <div class="qf-grid">
+          <div class="qf-full">
+            <label for="qf-part">What is the part, and what does it do? <span class="req">*</span></label>
+            <textarea id="qf-part" required placeholder="e.g. Replacement clip for a patio umbrella. The original snapped where it grips the 1 inch pole."></textarea>
+          </div>
+          <div class="qf-full">
+            <label for="qf-size">Measurements <span class="req">*</span></label>
+            <input id="qf-size" required placeholder="Length, width, height and any hole sizes (inches or mm)">
+            <span class="hint">Rough is fine. Calipers or a ruler both work.</span>
+          </div>
+          <div>
+            <label for="qf-qty">How many? <span class="req">*</span></label>
+            <input id="qf-qty" type="number" min="1" value="1" required>
+          </div>
+          <div>
+            <label for="qf-color">Color <span class="req">*</span></label>
+            <select id="qf-color" required>
+              <option value="Black PLA (standard)">Black (standard, lowest price)</option>
+              <option value="White PLA (standard)">White (standard, lowest price)</option>
+              <option value="Other color or material (orders $40+)">Other color or material ($40+ orders)</option>
+            </select>
+          </div>
+          <div>
+            <label for="qf-date">Needed by <span class="req">*</span></label>
+            <input id="qf-date" type="date" required>
+          </div>
+          <div>
+            <label for="qf-name">Your name <span class="req">*</span></label>
+            <input id="qf-name" required autocomplete="name">
+          </div>
+          <div class="qf-full">
+            <label class="qf-check"><input type="checkbox" id="qf-photos" required> <span>I'll attach 2 or 3 photos with a ruler, tape measure, or coin next to the part. <span class="req">*</span></span></label>
+          </div>
+          <div class="qf-full">
+            <label class="qf-check"><input type="checkbox" id="qf-file"> <span>I have a 3D file (.stl, .3mf, or .step) and will attach it. (Optional)</span></label>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-solid qf-submit">Continue to Email</button>
+        <p class="qf-note">This opens your email app with everything filled in. Attach your photos (and 3D file, if you have one), then hit send. Every quote is calculated from material, print time, and finishing. Minimum order $20, custom design from $25. We quote the full price before any work begins.</p>
+      </form>
+      <p class="qf-help">Not sure what to send? <a href="mailto:quotes@tulsa3dprints.com?subject=Help%20with%20a%20print%20idea&amp;body=Hi%2C%20I%27m%20not%20sure%20what%20to%20send.%20Here%27s%20what%20I%27m%20trying%20to%20make%3A%0A%0A">Email us and we'll help</a>, or <a href="tel:+19189141482">call (918) 914-1482</a>.</p>
     </div>
   </section>
 
@@ -1458,7 +1509,35 @@
     mobClose.addEventListener('click', closeMobNav);
     mobNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobNav));
     mobNav.addEventListener('keydown', e => { if (e.key === 'Escape') closeMobNav(); });
-  </script>
+  
+    // Quote form: builds a structured email to quotes@
+    (function(){
+      const f=document.getElementById('quote-form'); if(!f) return;
+      const d=document.getElementById('qf-date'); if(d){ d.min=new Date().toISOString().slice(0,10); }
+      f.addEventListener('input',e=>{ if(e.target.style) e.target.style.borderColor=''; });
+      f.addEventListener('change',e=>{ if(e.target.style) e.target.style.borderColor=''; });
+      f.addEventListener('submit',function(e){
+        e.preventDefault();
+        const bad=[...f.querySelectorAll('[required]')].filter(el=> el.type==='checkbox' ? !el.checked : !String(el.value).trim());
+        f.querySelectorAll('[required]').forEach(el=>el.style.borderColor='');
+        if(bad.length){ bad.forEach(el=>el.style.borderColor='#e5737a'); bad[0].focus(); return; }
+        const v=id=>document.getElementById(id).value.trim();
+        const lines=[
+          'QUOTE REQUEST (website form)','',
+          'Name: '+v('qf-name'),
+          'Part: '+v('qf-part'),
+          'Measurements: '+v('qf-size'),
+          'Quantity: '+v('qf-qty'),
+          'Color: '+v('qf-color'),
+          'Needed by: '+v('qf-date'),
+          '3D file attached: '+(document.getElementById('qf-file').checked?'Yes':'No'),'',
+          'Photos: attached below (please add 2 or 3 with a ruler or coin in frame).'
+        ];
+        const subj='Quote request: '+v('qf-part').slice(0,50);
+        window.location.href='mailto:quotes@tulsa3dprints.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\n'));
+      });
+    })();
+</script>
 
 </body>
 </html>
