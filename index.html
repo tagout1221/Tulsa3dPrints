@@ -678,18 +678,19 @@
     .qf { margin: 36px auto 0; max-width: 640px; text-align: left; background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 28px; }
     .qf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .qf-full { grid-column: 1 / -1; }
-    .qf label { display: block; font-size: 13px; font-weight: 500; letter-spacing: .02em; margin-bottom: 6px; color: var(--text); }
+    .qf label { display: block; font-size: 15.5px; font-weight: 500; letter-spacing: .02em; margin-bottom: 6px; color: var(--text); }
     .qf .req { color: var(--teal); }
-    .qf .hint { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; font-weight: 300; }
-    .qf input, .qf select, .qf textarea { width: 100%; background: var(--bg3); color: var(--text); border: 1px solid var(--slate); border-radius: 8px; padding: 11px 12px; font: inherit; font-size: 14px; }
+    .qf .hint { display: block; font-size: 14px; color: var(--muted); margin-top: 4px; font-weight: 300; }
+    .qf input, .qf select, .qf textarea { width: 100%; background: var(--bg3); color: var(--text); border: 1px solid var(--slate); border-radius: 8px; padding: 12px 14px; font: inherit; font-size: 16px; }
     .qf textarea { min-height: 84px; resize: vertical; }
     .qf input:focus, .qf select:focus, .qf textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-dim); }
-    .qf-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
-    .qf-check input { width: auto; margin-top: 3px; }
-    .qf-submit { margin-top: 22px; width: 100%; justify-content: center; padding: 14px 32px; font-size: 14px; border: 0; cursor: pointer; }
-    .qf-note { margin-top: 12px; font-size: 12.5px; color: var(--muted); text-align: center; }
-    .qf-help { margin-top: 26px; font-size: 14px; color: var(--muted); }
-    .qf-help a { color: var(--teal); }
+    .qf-check { display: flex; gap: 10px; align-items: flex-start; font-size: 15.5px; }
+    .qf-check input { width: 18px; height: 18px; margin-top: 3px; flex-shrink: 0; }
+    .qf-submit { margin-top: 22px; width: 100%; justify-content: center; padding: 16px 32px; font-size: 15px; border: 0; cursor: pointer; }
+    .qf-note { margin-top: 14px; font-size: 14.5px; line-height: 1.55; color: #9AAABD; text-align: center; }
+    .qf-help { margin-top: 28px; font-size: 16px; color: #9AAABD; }
+    .qf-help-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+    .qf-help-btns .btn { padding: 11px 22px; font-size: 13px; }
     @media (max-width: 640px) { .qf-grid { grid-template-columns: 1fr; } .qf { padding: 20px; } }
 
     .cta-inner {
@@ -1403,7 +1404,13 @@
         <button type="submit" class="btn btn-solid qf-submit">Continue to Email</button>
         <p class="qf-note">This opens your email app with everything filled in. Attach your photos (and 3D file, if you have one), then hit send. Every quote is calculated from material, print time, and finishing. Minimum order $20, custom design from $25. We quote the full price before any work begins.</p>
       </form>
-      <p class="qf-help">Not sure what to send? <a href="mailto:quotes@tulsa3dprints.com?subject=Help%20with%20a%20print%20idea&amp;body=Hi%2C%20I%27m%20not%20sure%20what%20to%20send.%20Here%27s%20what%20I%27m%20trying%20to%20make%3A%0A%0A">Email us and we'll help</a>, or <a href="tel:+19189141482">call (918) 914-1482</a>.</p>
+      <div class="qf-help">
+        <div>Not sure what to send? We'll help you figure it out.</div>
+        <div class="qf-help-btns">
+          <a href="mailto:quotes@tulsa3dprints.com?subject=Help%20with%20a%20print%20idea&amp;body=Hi%2C%20I%27m%20not%20sure%20what%20to%20send.%20Here%27s%20what%20I%27m%20trying%20to%20make%3A%0A%0A" class="btn btn-outline">Email Us for Help</a>
+          <a href="tel:+19189141482" class="btn btn-outline">Call (918) 914-1482</a>
+        </div>
+      </div>
     </div>
   </section>
 
