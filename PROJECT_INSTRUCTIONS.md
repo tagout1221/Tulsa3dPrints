@@ -61,7 +61,7 @@ Tulsa3dPrints/
 
 - **Theme:** Dark background, teal (`#00d4aa` approx.) as the primary accent color
 - **Logo:** `logo.png` (used in nav and footer), `favicon.svg` for browser tab
-- **Contact:** wilsonbusiness1221@gmail.com | (918) 914-1482
+- **Contact:** quotes@tulsa3dprints.com | (918) 914-1482
 - **Location:** Tulsa, Oklahoma
 - **Footer muted text color:** `var(--muted)` CSS variable (tuned for dark theme)
 
